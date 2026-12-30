@@ -19,9 +19,9 @@ Instead of dropping unverified packet dumps, every scenario ships a **5-piece re
 
 | Date | Scenario | Real Software Stack | Paired PCAPs | Full Report (EN / 中文) |
 |---|---|---|---|---|
+| 2026-12 | [Valid-Credential Source-Code & AI Model-Weight Exfiltration](scenarios/2026-12-test-env-credential-code-weights-exfil/README.md) | `git http-backend 2.43.0` + `MinIO S3` (`.safetensors`) + TLS 1.3 egress | Attack (`1,035` pkts) + Benign Control (`616` pkts) | [EN](https://disec.dev/en/research/credential-compromised-test-env-code-and-ai-weight-exfiltration) · [中文](https://disec.dev/research/credential-compromised-test-env-code-and-ai-weight-exfiltration) |
 | 2026-12 | [Silver Fox / ValleyRAT BYOVD + Bare-IP Self-Hosted RustDesk](scenarios/2026-12-silverfox-byovd-rustdesk-lateral/README.md) | `rustdesk-server 1.1.16` (`hbbs`/`hbbr`) + `Samba smbd` (harmless Stage-1 echo stub) | Attack (`357` pkts) + Benign Control (`149` pkts) | [EN](https://disec.dev/en/research/blinded-edr-lolrmm-selfhosted-rustdesk-lateral-defense) · [中文](https://disec.dev/research/blinded-edr-lolrmm-selfhosted-rustdesk-lateral-defense) |
 | 2026-12 | [Private AI Triad: LiteLLM Proxy, RSC/MCP & Ollama](scenarios/2026-12-private-ai-litellm-mcp-ollama/README.md) | `LiteLLM 1.83.6` + `Ollama 0.40.25` + MCP Streamable-HTTP & RSC | 3 Attack PCAPs + Benign Control (`42` pkts) | [EN](https://disec.dev/en/research/agentless-private-ai-and-mcp-intrusion-defense) · [中文](https://disec.dev/research/agentless-private-ai-and-mcp-intrusion-defense) |
-| Next | Valid-Credential Source-Code & AI Model-Weight Exfiltration *(in progress)* | Unmodified `git http-backend` + `MinIO S3` (`.safetensors`) + TLS 1.3 egress | Coming soon | [Research Hub](https://disec.dev/en/research) |
 
 ---
 

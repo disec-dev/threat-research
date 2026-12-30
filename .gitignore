@@ -9,7 +9,14 @@
 *.pem
 *.env
 *secret*
-*credential*
+*.credentials
+*credentials*.json
+*credentials*.yaml
+*credentials*.yml
+*credentials*.toml
+*credentials*.txt
+*credentials*.ini
+credentials
 *.sqlite
 *.db
 

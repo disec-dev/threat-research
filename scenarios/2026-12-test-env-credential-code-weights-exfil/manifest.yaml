@@ -1,0 +1,47 @@
+id: "2026-12-test-env-credential-code-weights-exfil"
+title: "Valid-Credential Source-Code & AI Model-Weight Exfiltration (Git Smart-HTTP, MinIO S3 SigV4, SafeTensors)"
+date: "2026-12-31"
+report_en: "https://disec.dev/en/research/credential-compromised-test-env-code-and-ai-weight-exfiltration"
+report_zh: "https://disec.dev/research/credential-compromised-test-env-code-and-ai-weight-exfiltration"
+frameworks:
+  mitre_attack: ["T1078", "T1528", "T1213.003", "T1005", "T1041", "T1567"]
+software_stack:
+  - name: "git http-backend"
+    version: "2.43.0"
+    modified: false
+  - name: "minio/minio"
+    version: "RELEASE.2025-09-07T16-13-09Z"
+    modified: false
+  - name: "minio/mc"
+    version: "RELEASE.2025-08-13T08-35-41Z"
+    modified: false
+  - name: "TLS 1.3 egress receiver"
+    version: "Python 3 ssl.TLSVersion.TLSv1_3 synthetic endpoint"
+    modified: false
+addressing:
+  internal_lab:
+    - "10.99.243.21 (authorized developer workstation baseline)"
+    - "10.99.243.50 (compromised standalone test host)"
+    - "10.99.243.60 (internal git http-backend server :80)"
+    - "10.99.243.70 (internal MinIO S3 server :9000)"
+    - "10.99.243.81 (benign developer workstation, own PAT + small TLS GET)"
+    - "10.99.243.82 (benign GPU worker, own S3 key, internal pull only)"
+  external_rfc5737:
+    - "198.51.100.93 (TLS 1.3 HTTPS upload receiver :443)"
+pcaps:
+  - path: "pcaps/attack-chain.pcap"
+    role: "attack"
+    packets: 1035
+    bytes: 1311422
+    sha256: "e3d8fa17e8b6654746c63946680d255a1523bb60ffc19205a074480b1a2a99bc"
+    expected_incidents: 1
+    expected_alerts: 2
+    expected_signals: 5
+  - path: "pcaps/benign-control.pcap"
+    role: "benign_control"
+    packets: 616
+    bytes: 769396
+    sha256: "8e03141bf6df221d3f1b44b1e0cf0a392eb94c5016c9f8303bf5d51aa611c2dc"
+    expected_alerts: 0
+    expected_incidents: 0
+    expected_signals: 2

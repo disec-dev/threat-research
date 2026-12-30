@@ -1,0 +1,25 @@
+# Harmless reproduction lab for Scenario 3:
+#   Unmodified MinIO S3 (:9000) + Git Smart-HTTP (:80) on an isolated lab subnet.
+# Use dummy lab credentials ONLY. Never expose these ports to the internet.
+
+services:
+  minio:
+    image: minio/minio:RELEASE.2025-09-07T16-13-09Z
+    command: ["server", "/data", "--address", ":9000"]
+    environment:
+      MINIO_ROOT_USER: labrootadmin
+      MINIO_ROOT_PASSWORD: labrootsecret123
+    ports:
+      - "127.0.0.1:19000:9000"
+    volumes:
+      - minio-data:/data
+
+  git-http:
+    image: alpine:3.21
+    # Run git + fcgiwrap/nginx or a minimal CGI wrapper around /usr/libexec/git-core/git-http-backend
+    # with HTTP Basic Auth (`ai-lead:glpat-lab-dummy-00001` and `dev-benign:glpat-lab-benign-00081`)
+    # serving a bare repo at /git/ai-research/eval-harness.git.
+    command: ["sh", "-c", "echo 'Mount a bare repo and invoke git-http-backend with Basic Auth on :80'; sleep infinity"]
+
+volumes:
+  minio-data:
