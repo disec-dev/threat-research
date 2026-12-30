@@ -1,0 +1,13 @@
+# Wireshark / tshark hunting filters — Scenario 1 (Private AI Triad)
+
+# 1. LiteLLM nested routing override & MCP stdio preview endpoint
+http.request.method == "POST" && (http.request.uri contains "/mcp-rest/test/connection" || http.request.uri contains "/v1/chat/completions")
+
+# 2. RSC Flight protocol requests (combine headers + payload rather than matching bare __proto__)
+http.header contains "Next-Action" || http.header contains "RSC: 1"
+
+# 3. Ollama blob uploads & model creation calls (HTTP 200 OK cached / 201 unseen upload before /api/create 500)
+tcp.port == 11434 && http && (http.request.uri contains "/api/blobs/" || http.request.uri contains "/api/create")
+
+# 4. External peer egress to RFC 5737 test receiver
+ip.dst == 198.51.100.88 && tcp.flags.syn == 1

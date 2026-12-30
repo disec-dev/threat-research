@@ -1,0 +1,35 @@
+# Safe, isolated reproduction lab topology for Scenario 2 (NO internet egress required).
+# Uses unmodified rustdesk-server 1.1.16 (hbbs/hbbr) and Samba smbd with dummy placeholder files.
+services:
+  hbbs:
+    image: rustdesk/rustdesk-server:1.1.16
+    command: hbbs -r 10.99.242.77:21117
+    networks:
+      s2_lab_net:
+        ipv4_address: 10.99.242.77
+    restart: "no"
+
+  hbbr:
+    image: rustdesk/rustdesk-server:1.1.16
+    command: hbbr -p 21117
+    network_mode: "service:hbbs"
+    restart: "no"
+
+  samba-target:
+    image: dperson/samba:latest
+    environment:
+      USERID: "1000"
+      GROUPID: "1000"
+    command: '-p -u "labuser;labpass" -s "ADMIN$;/srv/admin;yes;no;no;labuser"'
+    networks:
+      s2_lab_net:
+        ipv4_address: 10.99.242.70
+    restart: "no"
+
+networks:
+  s2_lab_net:
+    driver: bridge
+    internal: true
+    ipam:
+      config:
+        - subnet: 10.99.242.0/24

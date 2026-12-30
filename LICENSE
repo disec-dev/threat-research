@@ -1,0 +1,43 @@
+# Dual License — DeepInsight Threat Research
+
+This repository is licensed under a dual-license model:
+
+1. **Software, scripts, and reproduction configs** (`tools/`, `scenarios/*/repro-lab/`, `scenarios/*/hunting/`):
+   Licensed under the **MIT License**.
+
+2. **Threat research documentation, advisories, wire tables, and sanitized benchmark PCAPs** (`*.md`, `advisories-and-myths/`, `scenarios/*/pcaps/`, `scenarios/*/manifest.yaml`):
+   Licensed under the **Creative Commons Attribution 4.0 International (CC BY 4.0)** license.
+   You are free to share, benchmark, and adapt these materials—including commercially—provided you give clear attribution to **DeepInsight Security Research (https://disec.dev)** and link back to the corresponding scenario report.
+
+---
+
+## MIT License (Code & Scripts)
+
+Copyright (c) 2026 DeepInsight Security Research (https://disec.dev)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+## CC BY 4.0 Summary (Research Notes & Benchmark PCAPs)
+
+Full legal text: https://creativecommons.org/licenses/by/4.0/legalcode
+
+Required attribution format:
+> Benchmark PCAP / research data by **DeepInsight Security Research** — https://disec.dev/en/research

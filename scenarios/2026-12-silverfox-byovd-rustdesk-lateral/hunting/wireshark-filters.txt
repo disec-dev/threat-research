@@ -1,0 +1,14 @@
+# Wireshark / tshark hunting filters — Scenario 2 (Silver Fox BYOVD + RustDesk 1.1.16)
+
+# 1. Standard & non-standard RustDesk hbbs/hbbr rendezvous & relay ports
+udp.port == 21116 || tcp.port == 21116 || tcp.port == 21117 || tcp.port == 31117
+
+# 2. Verify absence of fake ASCII "RDESK" string (expect 0 packets!)
+tcp contains "RDESK" || udp contains "RDESK"
+
+# 3. SMB2 ADMIN$ driver (.sys) or sideload DLL staging
+smb2 && (smb2.filename contains "wsftprm.sys" || smb2.filename contains "version.dll" || smb2.filename contains "ADMIN$")
+
+# 4. Separate benign control hosts (.81 idle keepalive, .82 solo relay) vs attack pivot (.50)
+ip.addr == 10.99.242.50
+ip.addr == 10.99.242.81 || ip.addr == 10.99.242.82

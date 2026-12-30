@@ -1,0 +1,30 @@
+# Safe, isolated reproduction lab topology for Scenario 1 (NO internet egress required).
+# Uses unmodified upstream Ollama and a local LiteLLM Proxy image with synthetic lab keys only.
+# Note: launches the two core server nodes only; client and mock external peer harnesses (10.99.240.88, 10.99.20.20, 10.99.241.60) run separately.
+services:
+  litellm-proxy:
+    image: ghcr.io/berriai/litellm:v1.83.6
+    container_name: lab-litellm-1836
+    environment:
+      LITELLM_MASTER_KEY: "sk-litellm-master-lab-9924061"
+    networks:
+      ai_lab_net:
+        ipv4_address: 10.99.240.61
+    # Bind strictly to isolated internal lab bridge; do NOT expose 0.0.0.0 on host!
+    restart: "no"
+
+  ollama:
+    image: ollama/ollama:0.40.25
+    container_name: lab-ollama-04025
+    networks:
+      ai_lab_net:
+        ipv4_address: 10.99.240.62
+    restart: "no"
+
+networks:
+  ai_lab_net:
+    driver: bridge
+    internal: true
+    ipam:
+      config:
+        - subnet: 10.99.240.0/24

@@ -1,0 +1,22 @@
+# Hard blocklist — engine source, rule dialects, signed packs, keys, and local secrets must NEVER enter this public repo
+*.rs
+*.go
+*.adl
+*.?pack
+*.pack
+*.seed
+*.key
+*.pem
+*.env
+*secret*
+*credential*
+*.sqlite
+*.db
+
+# Local/OS noise
+__pycache__/
+*.pyc
+.DS_Store
+/tmp/
+*.tmp
+*.bak

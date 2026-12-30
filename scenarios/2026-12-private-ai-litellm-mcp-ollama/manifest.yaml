@@ -1,0 +1,42 @@
+id: "2026-12-private-ai-litellm-mcp-ollama"
+title: "Private AI Triad: LiteLLM Proxy 1.83.6, RSC/MCP & Ollama 0.40.25"
+date: "2026-12-29"
+report_en: "https://disec.dev/en/research/agentless-private-ai-and-mcp-intrusion-defense"
+report_zh: "https://disec.dev/research/agentless-private-ai-and-mcp-intrusion-defense"
+frameworks:
+  mitre_attack: ["T1190", "T1059", "T1552.001", "T1041"]
+  mitre_atlas: ["AML.T0051"]
+  owasp_llm: ["LLM01", "LLM02", "LLM07"]
+cves: ["CVE-2026-84377", "CVE-2026-42271", "CVE-2025-55182", "CVE-2026-7482"]
+software_stack:
+  - name: "LiteLLM Proxy"
+    version: "1.83.6"
+    modified: false
+  - name: "Ollama"
+    version: "0.40.25"
+    modified: false
+  - name: "MCP Streamable-HTTP & RSC Responder"
+    version: "minimal protocol harness"
+    modified: false
+addressing:
+  internal_lab: ["10.99.240.61", "10.99.240.62", "10.99.240.88", "10.99.241.60", "10.99.20.20"]
+  external_rfc5737: ["198.51.100.88"]
+pcaps:
+  - path: "pcaps/attack-litellm-1.83.6-ssrf-stdio.pcap"
+    role: "attack"
+    packets: 98
+    sha256: "3758ec743dde6c00961ba697a60319889ca82a9f9ea2a7d60d7ccf8499684211"
+  - path: "pcaps/attack-rsc-split-mcp-exfil.pcap"
+    role: "attack"
+    packets: 32
+    sha256: "fc55d17f1b04518f5d2443d5dd391bd893ab65a18172bd5c443621d9c557bc6c"
+  - path: "pcaps/attack-ollama-0.40.25-gguf-oob.pcap"
+    role: "attack"
+    packets: 23
+    sha256: "79fd6b865b6785b6bfd121dda7360a05b964ef61dcf2ce4ca1c7c98605388a60"
+  - path: "pcaps/benign-control-litellm-chat.pcap"
+    role: "benign_control"
+    packets: 42
+    sha256: "e5502cd99706914938ce3e61650ef999d51e5ed3a852841767eb4f580a60160f"
+    expected_exploit_alerts: 0
+    expected_incidents: 0

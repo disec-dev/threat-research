@@ -1,0 +1,34 @@
+id: "2026-12-silverfox-byovd-rustdesk-lateral"
+title: "Silver Fox / ValleyRAT BYOVD + Bare-IP Self-Hosted RustDesk 1.1.16 Lateral Takeover"
+date: "2026-12-30"
+report_en: "https://disec.dev/en/research/blinded-edr-lolrmm-selfhosted-rustdesk-lateral-defense"
+report_zh: "https://disec.dev/research/blinded-edr-lolrmm-selfhosted-rustdesk-lateral-defense"
+frameworks:
+  mitre_attack: ["T1068", "T1219", "T1021.002", "T1071", "T1095"]
+software_stack:
+  - name: "rustdesk-server (hbbs/hbbr)"
+    version: "1.1.16"
+    sha256: "0565c41affe6c3f409b0bddfaf5a24ccbf3f64f5f8e3fec250b69a0d5f6bdbcf"
+    modified: false
+  - name: "Samba smbd"
+    version: "real Linux container"
+    modified: false
+  - name: "Stage-1 C2 harness"
+    version: "harmless minimal zlib echo stub"
+    modified: false
+addressing:
+  internal_lab: ["10.99.242.50", "10.99.242.70", "10.99.242.81", "10.99.242.82"]
+  external_rfc5737: ["198.51.100.77"]
+  inner_protobuf_note: "RequestRelay string retains synthetic 10.99.242.77 to preserve exact TCP framing"
+pcaps:
+  - path: "pcaps/attack-chain.pcap"
+    role: "attack"
+    packets: 357
+    sha256: "d670ce6e1eea078f3e1f0db5825c7e29c1dd03461d5d864bd3a25c56353f03d8"
+    expected_incidents: 1
+  - path: "pcaps/benign-control.pcap"
+    role: "benign_control"
+    packets: 149
+    sha256: "b1b573cd23f194e9f928fc02ab811a046e2f7412bce5f57c09caaa7b13c46606"
+    expected_alerts: 0
+    expected_incidents: 0
