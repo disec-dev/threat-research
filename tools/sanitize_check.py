@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Zero-leak sanitization and PCAP checksum gate for deepinsight-threat-research.
+"""Zero-leak sanitization and PCAP checksum gate for disec-dev/threat-research.
 
 Validates:
 1. No forbidden proprietary/secret file extensions anywhere in the working tree.
