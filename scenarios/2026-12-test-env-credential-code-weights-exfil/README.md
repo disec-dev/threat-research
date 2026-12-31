@@ -31,14 +31,14 @@ All packets were captured from **unmodified open-source software** on an isolate
 
 ## Wire-Level Detection Insights
 
-1. **Why naive header hashing misses S3 SigV4 credential drift**: AWS/MinIO SigV4 `Authorization` headers change `Signature=<hex>` on every request. Canonicalizing strictly on `(service, access_key_id)` from `Credential=<ak>/<date>/<region>/<service>/aws4_request` (and case-insensitive `X-Amz-Credential` presigned URLs) yields a stable, non-reversible identity fingerprint across requests while dropping raw signatures.
+1. **Zero-plaintext Non-Human Identity (NHI) drift tracking**: Storing raw Git PATs or S3 authorization headers on a network sensor turns the sensor itself into a high-value credential vault. Parsing the 5-segment `Credential=<ak>/<date>/<region>/<service>/aws4_request` scope (and case-insensitive `X-Amz-Credential` presigned URLs), stripping per-request `Signature=<hex>` digests on ingest, and hashing strictly `(service, access_key_id)` yields a stable, non-reversible identity fingerprint with zero plaintext token storage.
 2. **SafeTensors wire carving on internal object storage**: Real `.safetensors` downloads begin with a `<u64 LE header_len>` followed by JSON tensor metadata (`dtype`, `shape`, `data_offsets`, optional `__metadata__`), allowing passive sensors behind TLS termination to confirm model-weight movement regardless of file extension or bucket rename.
 3. **Signal-first noise suppression**: Normal single-host `git clone` (`.81`) and internal GPU weight pulls (`.82`) emit silent collection telemetry only — **never** standalone alerts or incidents. Only when a valid credential **drifts across non-shared hosts** and correlates with internal harvest and asymmetric encrypted egress (`upload >> download`) does a single high-confidence incident fire.
 4. **2-byte bidirectional TCP slicing**: Tested with [`tools/tcp_2b_slicer.py`](../../tools/tcp_2b_slicer.py) (`1,035 -> 613,516` packets), producing identical app identifications (`git_http`, `minio_s3`), SafeTensors carving, alerts, signals, and incident verdict.
 
 ## Honest Boundaries
 
-- End-to-end encrypted internal Git/MinIO (mTLS / HTTPS without mirror visibility behind TLS termination) prevents passive sensors from reading `Authorization` headers or `.safetensors` magic bytes; in those segments, combine volumetric egress inversion with cloud/IAM identity audit logs.
+- End-to-end encrypted internal Git/MinIO (mTLS / HTTPS without mirror visibility behind TLS termination) prevents passive sensors from reading `Authorization` headers or `.safetensors` tensor-header bytes; in those segments, combine volumetric egress inversion with cloud/IAM identity audit logs.
 - Shared CI/CD runners, Kubernetes NAT gateways, and VPN egress pools legitimately reuse machine tokens across jobs and must be tagged as shared infrastructure so credential-drift stays in telemetry rather than alerting.
 
 ## Repro Lab & Hunting
